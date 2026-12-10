@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Sales Draft</title>
+<meta name="claude:search" content="Protótipo do site de um treinamento de vendas ao vivo com nota, ranking e certificado. Na home, um card 3D do aluno mostra a nota e a posição no ranking subirem encontro por encontro e vira certificado; depois vêm uma planilha de avaliação em 3D em que a IA sugere a nota e os pontos de melhoria linha a linha, uma estante 3D com 20 resumos de livros, um quadro 3D em que um conteúdo novo acende a comunidade e a foto do instrutor. Uma segunda página, para empresas, mostra um quadro 3D de casas em que as escolhidas sobem em laranja. Visual preto e branco, verde-petróleo e laranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fraunces:ital,wght@1,400&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE website for a sales course: confident, direct, finished like a studio launch, in the Sales Draft brand book
+   IDEA the student's card: it fills with grades and ranking encounter by encounter and turns into the certificate
+   PICTURE home: sticky 3D card beside the encounters, a tilted 3D evaluation sheet whose rows rise as they are graded, a 3D shelf of 20 summaries, a board lit by new content; companies: the 3D draft board
+   COLOUR preto and branco dominate, verde-petróleo bands between white sections, laranja only for the action and the picks
+   TYPE Inter Black caps for titles, Inter for text, Fraunces italic for one line per screen, DM Mono for labels and grades
+   LAYOUT laptop: text column left, sticky card right through the encounters, then full-width bands; phone: title, sticky card, encounters */
+:root{--preto:#0e0e0c;--grafite:#1a1a17;--branco:#ffffff;--nevoa:#f4f3f0;--verde:#1a3834;--laranja:#d9692b;--lt:#a94914;--c2:#bdb8ae;--c6:#55655f;--le:#2e2d29;--lc:#e4e2dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--preto);color:var(--branco);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+p{margin:0 0 12px}
+h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,82px);line-height:.93}
+h2{font-size:clamp(30px,3.8vw,50px);line-height:.98}
+h1.h1s{font-size:clamp(36px,4.6vw,62px);line-height:.95}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.dark{background:var(--preto);color:var(--branco);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:96px 96px}
+.light{background:var(--branco);color:var(--preto)}
+.fog{background:var(--nevoa);color:var(--preto)}
+.green{background:var(--verde);color:var(--branco)}
+.dark .mute,.green .mute{color:var(--c2)}
+.light .mute,.fog .mute{color:var(--c6)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:58ch}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(21px,2.1vw,28px);line-height:1.25}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font:700 16px/1 Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-p{background:var(--laranja);color:var(--preto)}
+.btn-p:hover{background:var(--lt);color:var(--branco)}
+.btn-s{background:transparent;border-color:currentColor;color:inherit}
+.dark .btn-s:hover,.green .btn-s:hover{background:var(--branco);color:var(--preto)}
+.light .btn-s:hover,.fog .btn-s:hover{background:var(--preto);color:var(--branco)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.bk:focus-visible{outline:2px solid var(--laranja);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.facts li{border:1px solid var(--le);padding:8px 12px}
+.sym{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:2px;width:22px;height:22px;flex:none}
+.sym b{background:rgba(255,255,255,.28)}
+.sym b:first-child{background:var(--laranja)}
+.light .sym b,.fog .sym b{background:rgba(14,14,12,.22)}
+.light .sym b:first-child,.fog .sym b:first-child{background:var(--laranja)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo span{font:900 13px/.92 Inter,sans-serif;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:20;background:rgba(14,14,12,.94);border-bottom:1px solid var(--le);backdrop-filter:blur(6px)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.top nav a{text-decoration:none;color:var(--c2);white-space:nowrap}
+.top .sm{display:none}
+.top nav a:hover,.top nav a[aria-current]{color:var(--branco)}
+.top .btn{min-height:40px;padding:0 16px;font-size:15px}
+.journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-block:56px}
+.jr{position:relative}
+.stick{position:sticky;top:64px;height:calc(100svh - 64px);display:grid;place-items:center;perspective:1200px}
+.steps-head{padding-top:24px;border-top:1px solid var(--le)}
+.step{min-height:74svh;display:flex;flex-direction:column;justify-content:center;padding-block:40px;border-bottom:1px solid var(--le)}
+.step .mono{color:var(--laranja)}
+.step p{max-width:46ch}
+.step h3{font-size:clamp(24px,2.4vw,34px);line-height:1.1;letter-spacing:-.015em;margin:4px 0 12px}
+.step .gain{color:var(--branco);margin-top:4px}
+.card3d{height:min(76%,560px);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#111110;color:var(--branco);border:1px solid #3d3b36;border-radius:.6em;padding:1.2em;display:flex;flex-direction:column;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.15),rgba(255,255,255,0) 46%);pointer-events:none}
+.back{transform:rotateY(180deg);background:var(--branco);color:var(--preto);border-color:var(--lc)}
+.ctop{display:flex;justify-content:space-between;align-items:center;font:500 .7em/1 "DM Mono",monospace;letter-spacing:.06em;color:var(--c2)}
+.back .ctop{color:var(--c6)}
+.back .sym b{background:rgba(14,14,12,.22)}
+.back .sym b:first-child{background:var(--laranja)}
+.ctop .sym{width:1.1em;height:1.1em;gap:.1em}
+.cname{font-weight:900;font-size:1.5em;line-height:1;text-transform:uppercase;letter-spacing:-.02em;margin-top:.7em}
+.crole{font-size:.8em;color:var(--c2);margin-top:.35em}
+.cprog{margin-top:1em;font:500 .68em/1 "DM Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--c2)}
+.cavg{display:flex;align-items:baseline;gap:.5em;margin:.6em 0 .2em}
+.cavg .big{font:500 3em/1 "DM Mono",monospace;color:var(--laranja);min-width:2.6ch}
+.cavg .lab{font:500 .66em/1.2 "DM Mono",monospace;color:var(--c2);text-transform:uppercase;letter-spacing:.06em}
+.cavg .rk{margin-left:auto;display:flex;align-items:baseline;gap:.5em}
+.cavg .rk b{font:500 1.9em/1 "DM Mono",monospace;min-width:2ch;text-align:right}
+.crows{list-style:none;margin:0;padding:0;font-size:.8em}
+.crows li{display:flex;justify-content:space-between;padding:.42em 0;border-top:1px solid #2e2d29}
+.crows b{font-family:"DM Mono",monospace;font-weight:500}
+.erows{list-style:none;margin:0;padding:0;font-size:.78em}
+.erows li{display:grid;grid-template-columns:minmax(0,1fr) 3.4em 2.3em;gap:.6em;align-items:center;padding:.3em 0;border-top:1px solid #2e2d29}
+.erows s{display:block;height:.32em;background:#2e2d29;position:relative}
+.erows s i{position:absolute;inset:0 auto 0 0;width:0;background:var(--laranja);transition:width .8s ease-out}
+.erows b{font-family:"DM Mono",monospace;font-weight:500;text-align:right}
+.erows li.off{color:#6d6a63}
+.erows li.new b{animation:flash 1.2s ease-out}
+.chart{display:block;width:100%;height:auto;margin:.1em 0 .6em}
+.chart .ax{stroke:#2e2d29;stroke-width:1}
+.chart .cut{stroke:#6d6a63;stroke-width:1;stroke-dasharray:4 4}
+.chart .ln{fill:none;stroke:var(--laranja);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:#2e2d29}
+.chart .pt.on{fill:var(--laranja)}
+@keyframes flash{0%{color:var(--laranja);transform:scale(1.25)}100%{color:inherit;transform:none}}
+.ctag{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:.5em;border:1px solid var(--branco);border-radius:999px;padding:.5em .8em;font:500 .62em/1 "DM Mono",monospace;letter-spacing:.06em}
+.ctag i{width:.6em;height:.6em;background:var(--laranja);display:block}
+.ckind{font:500 .7em/1.3 "DM Mono",monospace;letter-spacing:.06em;color:var(--lt);margin:1.6em 0 0}
+.ctext{font-size:.8em;line-height:1.45;margin-top:.8em;color:var(--c6)}
+.cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--lc);padding-top:.8em}
+.cfoot b{display:block;font:500 2.2em/1 "DM Mono",monospace}
+.cfoot span{font:500 .62em/1.3 "DM Mono",monospace;color:var(--c6);text-transform:uppercase;letter-spacing:.06em}
+.dot{color:var(--laranja)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px);margin-top:36px}
+.grid3 > div{border-top:2px solid var(--preto);padding-top:16px}
+.grid3 > div > .mono{color:var(--lt);margin-bottom:16px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.ticks li{display:grid;gap:3px;padding-left:18px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--laranja)}
+.ticks b{font-size:18px;line-height:1.3}
+.ticks span{color:var(--c6);font-size:16px}
+.light .facts li,.fog .facts li{border-color:var(--c2)}
+.also{margin-top:36px;padding-top:18px;border-top:1px solid var(--lc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.crit{list-style:none;margin:0;padding:0;border-top:1px solid var(--lc)}
+.crit li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--lc)}
+.crit li span{color:var(--c6)}
+.rule{margin-top:24px;padding:18px 20px;background:var(--branco);border:1px solid var(--lc)}
+.rule b{font-family:"DM Mono",monospace;font-weight:500;color:var(--lt)}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.cert{border:1px solid var(--le);background:var(--grafite);padding:28px;display:flex;gap:24px;align-items:flex-start}
+.cert p{color:var(--c2);margin:0}
+.selo{flex:none;width:132px;height:132px;background:var(--verde);color:var(--branco);display:flex;flex-direction:column;justify-content:space-between;padding:16px;outline:1.5px solid var(--branco);outline-offset:-8px}
+.selo span{font:500 11px/1.2 "DM Mono",monospace;letter-spacing:.06em}
+.selo b{font:900 42px/1 Inter,sans-serif;color:var(--laranja);letter-spacing:-.03em}
+.conc{flex:none;width:132px;height:132px;border:1px solid var(--c2);display:grid;place-items:center;text-align:center;font:500 11px/1.3 "DM Mono",monospace;letter-spacing:.06em;color:var(--c2);padding:12px}
+/* leituras: a estante 3D e a folha de um resumo */
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.lhead .lead{margin:0}
+.lib{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+.shelf{perspective:1100px;padding:40px 10px 0}
+.books{position:relative;display:flex;align-items:flex-end;gap:3px;height:clamp(210px,24vw,300px);transform:rotateX(-12deg) rotateY(-14deg);transform-style:preserve-3d}
+.plank{position:absolute;left:-14px;right:-14px;bottom:-14px;height:14px;background:var(--preto);transform-style:preserve-3d}
+.plank::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:#2b2a26;transform-origin:top;transform:rotateX(-90deg)}
+.bk{--d:74px;flex:var(--w) 1 0;height:var(--h);position:relative;transform-style:preserve-3d;border:0;padding:0;margin:0;background:none;cursor:pointer;color:var(--t);transform:translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*40ms),opacity .5s calc(var(--i)*40ms)}
+.ready .bk{transition-delay:0s}
+.in .bk{transform:none;opacity:1}
+.in .bk:hover{transform:translateY(-8px)}
+.in .bk.on{transform:translateZ(34px) translateY(-14px)}
+.bk .sp{position:absolute;inset:0;background:var(--c);border:1px solid rgba(14,14,12,.16);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 0 12px;font:500 10px/1 "DM Mono",monospace;letter-spacing:.08em;transition:background .3s,color .3s}
+.bk .sp b{font-weight:500}
+.bk .sp em{font-style:normal;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.75}
+.bk .sp i{width:6px;height:6px;background:currentColor;opacity:.5}
+.bk .tp{position:absolute;left:0;right:0;top:0;height:var(--d);background:var(--c);filter:brightness(1.18);border:1px solid rgba(14,14,12,.12);transform-origin:top;transform:rotateX(-90deg);transition:background .3s}
+.bk.on .sp{background:var(--laranja);color:var(--preto)}
+.bk.on .tp{background:#f2925a}
+.sheet{background:var(--branco);color:var(--preto);border:1px solid var(--lc);padding:clamp(20px,2.4vw,30px);display:grid;gap:14px;max-width:460px;transform:rotate(-1.2deg)}
+.sheet .ctop{font-size:12px;color:var(--c6)}
+.sheet .mono{margin:6px 0 0;color:var(--c6);font-size:12px}
+.sk{display:block;height:10px;background:var(--lc)}
+.sk.t{height:22px;width:82%;background:var(--preto)}
+.sk.a{height:11px;width:44%;background:var(--c2)}
+.sk.s{width:62%}
+.skl{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.skl li{display:flex;gap:10px;align-items:center}
+.skl li::before{content:"";width:7px;height:7px;background:var(--laranja);flex:none}
+.skl li .sk{flex:1}
+.skl li:nth-child(2) .sk{flex:.8}
+.skl li:nth-child(4) .sk{flex:.65}
+.take{background:var(--verde);color:var(--branco);padding:16px;display:grid;gap:10px}
+.take .mono{color:var(--c2);margin:0}
+.take .sk{background:rgba(255,255,255,.28)}
+.lnote{margin-top:28px}
+/* planilha: a folha de avaliação em 3D; a linha avaliada sobe */
+.xfig{perspective:1300px;display:grid;place-items:center;padding:28px 0}
+.xsheet{width:min(100%,540px);background:var(--grafite);color:var(--branco);border:1px solid #3d3b36;border-radius:8px;transform:rotateX(var(--xrx,20deg)) rotateY(var(--xry,-16deg)) rotateZ(2deg);transform-style:preserve-3d;box-shadow:30px 46px 70px rgba(14,14,12,.28);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.xbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font:500 11px/1.25 "DM Mono",monospace;letter-spacing:.06em;color:var(--c2);border-bottom:1px solid #2e2d29}
+.xai{display:inline-flex;align-items:center;gap:7px;background:var(--laranja);color:var(--preto);padding:5px 9px;border-radius:3px;flex:none}
+.xai::before{content:"";width:7px;height:7px;background:var(--preto);transform:rotate(45deg)}
+.xh,.xr,.xs{display:grid;grid-template-columns:30px minmax(0,1fr) 62px minmax(0,1.3fr);border-bottom:1px solid #2e2d29}
+.xh > *,.xr > *,.xs > *{padding:0 10px;min-height:46px;display:flex;align-items:center;border-right:1px solid #2e2d29}
+.xh > :last-child,.xr > :last-child,.xs > :last-child{border-right:0}
+.xh{font:500 10px/1 "DM Mono",monospace;letter-spacing:.08em;color:#8a867d}
+.xh > *{min-height:30px}
+.xh .xc{color:var(--laranja)}
+.xr{background:var(--grafite);transition:transform .55s cubic-bezier(.2,.8,.2,1),background .4s,box-shadow .55s}
+.xr.on{transform:translateZ(30px);background:#282723;box-shadow:0 22px 34px rgba(0,0,0,.5),inset 3px 0 0 var(--laranja)}
+.xn{justify-content:center;font:500 10px/1 "DM Mono",monospace;color:#8a867d}
+.xr .sk{height:8px;width:var(--w);background:#3d3b36}
+.xr b{justify-content:flex-end;font:500 17px/1 "DM Mono",monospace;opacity:0;transition:opacity .4s,color .4s}
+.xr.on b,.xr.done b{opacity:1}
+.xr.on b{color:var(--laranja)}
+.xr em{display:grid;align-content:center;gap:6px}
+.xr em i{display:block;height:6px;width:0;background:#7a4422;transition:width .8s ease-out .15s}
+.xr.on em i,.xr.done em i{width:var(--w)}
+.xr.on em i{background:var(--laranja)}
+.xs{border-bottom:0}
+.xs span{font:500 11px/1.2 "DM Mono",monospace;letter-spacing:.06em;color:var(--c2)}
+.xs b{justify-content:flex-end;font:500 22px/1 "DM Mono",monospace;color:var(--laranja);opacity:0;transition:opacity .5s}
+.xs.on b{opacity:1}
+/* comunidade */
+.cfig{position:relative;height:clamp(320px,40vw,480px)}
+.cfig canvas,.bfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* quem ensina */
+.photo{margin:0;aspect-ratio:4/5;width:100%;max-width:440px;overflow:hidden;background:var(--grafite)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--lc)}
+.nums div{padding:18px 16px 18px 0;border-bottom:1px solid var(--lc)}
+.nums b{display:block;font:900 clamp(30px,3vw,42px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.nums span{color:var(--c6);font-size:15px}
+.team{margin-top:28px;padding:20px 22px;background:var(--nevoa);border:1px solid var(--lc)}
+.team p{margin:0}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:100%;max-width:360px;margin-left:auto}
+.board i{aspect-ratio:1;border:1px solid rgba(255,255,255,.35)}
+.board i.k{background:var(--laranja);border-color:var(--laranja)}
+.best{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:clamp(18px,1.6vw,21px);margin:22px 0 14px;max-width:46ch}
+.best::before{content:"";width:12px;height:12px;background:var(--laranja);margin-top:.45em;flex:none}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ptag{border:1px solid var(--lc);padding:clamp(24px,3vw,40px)}
+.ptag .val{font:900 clamp(56px,7vw,96px)/1 Inter,sans-serif;letter-spacing:-.03em}
+.ptag ul{margin:18px 0 0;padding:0;list-style:none}
+.ptag li{padding:9px 0;border-top:1px solid var(--lc);display:flex;gap:10px}
+.ptag li::before{content:"";width:8px;height:8px;background:var(--laranja);margin-top:9px;flex:none}
+details{border-top:1px solid var(--lc);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--lc)}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:500 20px/1 "DM Mono",monospace}
+details[open] summary::after{content:"−"}
+details p{max-width:70ch;color:var(--c6)}
+footer{border-top:1px solid var(--le)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;padding-block:40px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px}
+footer nav a{text-decoration:none;color:var(--c2)}
+footer nav a:hover{color:var(--branco)}
+.proto{font-size:13px;color:var(--c2);width:100%;margin:0}
+.ehero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 64px);padding-block:48px}
+.bfig{position:relative;height:clamp(340px,46vw,560px)}
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:24px;justify-content:start}
+.pcards .face{position:relative;inset:auto;aspect-ratio:5/7;font-size:16px;backface-visibility:visible;transform:none}
+.disc{display:grid;gap:.6em;margin-top:1.2em;font-size:.82em}
+.disc div{display:grid;grid-template-columns:1.4em minmax(0,1fr) 2em;gap:.6em;align-items:center}
+.disc span{height:.45em;background:var(--lc);position:relative}
+.disc span i{position:absolute;inset:0 auto 0 0;background:var(--preto)}
+.disc em{font-style:normal;font-family:"DM Mono",monospace;text-align:right}
+.parecer{display:grid;gap:.55em;margin-top:1.4em}
+.parecer .sk{height:.55em}
+.plab{font:500 .7em/1.2 "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--c6)}
+.flow{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.flow li{border-top:2px solid var(--preto);padding-top:16px}
+.flow .mono{color:var(--lt)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:760px;margin-top:28px}
+label{display:grid;gap:8px;font-weight:700;font-size:15px}
+input,select{font:16px/1.4 Inter,sans-serif;padding:12px 14px;min-height:48px;border:1.5px solid var(--c6);border-radius:4px;background:var(--branco);color:var(--preto)}
+fieldset{grid-column:1/-1;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 18px}
+legend{font-weight:700;font-size:15px;margin-bottom:10px}
+fieldset label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:44px}
+fieldset input{min-height:auto;width:20px;height:20px;accent-color:var(--preto)}
+.full{grid-column:1/-1}
+.sent{grid-column:1/-1;padding:14px 16px;background:var(--nevoa);border:1px solid var(--lc);margin:0}
+[hidden]{display:none!important}
+@media(max-width:1000px){.top nav a.opt{display:none}}
+@media(max-width:900px){
+.journey{display:flex;flex-direction:column;gap:0}
+.jl{display:contents}
+.hero{order:1;min-height:auto;padding-block:48px 28px}
+.jr{order:2;position:sticky;top:64px;z-index:5;height:46svh;background:var(--preto);border-bottom:1px solid var(--le)}
+.stick{position:static;height:100%}
+.card3d{height:90%}
+.steps{order:3}
+.step{min-height:60svh}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3,.two,.certs,.price,.ehero,.lhead,.lib{grid-template-columns:minmax(0,1fr)}
+.board{margin-left:0}
+.sheet{justify-self:start}
+}
+@media(max-width:600px){
+.top nav{gap:14px}
+.top .lg{display:none}
+.top .sm{display:inline}
+.top .wrap{gap:14px}
+.flow,form,.nums{grid-template-columns:minmax(0,1fr)}
+.cert{flex-direction:column}
+.crit li{grid-template-columns:minmax(0,1fr);gap:2px}
+.pcards{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+.books{gap:2px;transform:rotateX(-10deg) rotateY(-8deg)}
+.bk{--d:44px}
+.bk .sp{font-size:8px;letter-spacing:0;padding:7px 0 9px}
+.bk .sp em{display:none}
+.sheet{transform:none}
+.xsheet{--xrx:14deg;--xry:-8deg}
+.xh,.xr,.xs{grid-template-columns:24px minmax(0,1fr) 50px minmax(0,1.1fr)}
+.xh > *,.xr > *,.xs > *{padding:0 8px}
+.xr.on{transform:translateZ(18px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.erows li.new b{animation:none}.erows s i,.bk,.bk .sp,.bk .tp,.xsheet,.xr,.xr b,.xr em i,.xs b{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#" aria-label="Sales Draft, início"><span class="sym" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span>SALES<br>DRAFT</span></a>
+<nav aria-label="Principal">
+<a class="opt" href="#aprender">O curso</a>
+<a class="opt" href="#leituras">Leituras</a>
+<a class="opt" href="#certificados">Certificados</a>
+<a class="opt" href="#preco">Preço</a>
+<a href="#empresas" id="navEmp"><span class="lg">Para empresas</span><span class="sm">Empresas</span></a>
+</nav>
+<a class="btn btn-p" href="#preco" id="navCta">Quero entrar</a>
+</div>
+</header>
+
+<main id="home">
+
+<section class="dark">
+<div class="wrap journey">
+<div class="jl">
+<div class="hero">
+<p class="mono mute">Sales Draft · Turma 01</p>
+<h1>Treine com quem vende. Saia certificado.</h1>
+<p class="lead">Treinamento de vendas ao vivo, com avaliação e certificado. Cinco encontros com roleplay, tarefas e provas, tudo com nota e ranking. Você recebe feedback com pontos de melhoria e vê a sua evolução encontro por encontro.</p>
+<div class="acts"><a class="btn btn-p" href="#preco">Quero entrar na Turma 01</a><a class="btn btn-s" href="#aprender">Ver o que você vai aprender</a></div>
+<ul class="facts mono"><li>5 encontros ao vivo</li><li>19h às 21h, no Teams</li><li>Nota e ranking em tudo</li><li>4 instrutores, gerentes de vendas</li></ul>
+<p class="mute" style="margin-top:18px;font-size:15px">Data e número de vagas da Turma 01: em breve.</p>
+</div>
+<div class="steps" id="aprender">
+<div class="steps-head"><h2>Sua evolução em 5 encontros</h2><p class="mute">Um tema por encontro. Role a página e veja a sua nota e a sua posição no ranking mudarem. Notas e posições ilustrativas.</p></div>
+<article class="step" data-step="1"><p class="mono">Encontro 1</p><h3>Estrutura de reunião que gera valor</h3><p>Como montar uma reunião que gera mais valor para o cliente: os combinados que você precisa fazer com ele e o que não pode faltar.</p></article>
+<article class="step" data-step="2"><p class="mono">Encontro 2</p><h3>Frameworks: SPIN Selling e MEDDPICC</h3><p>Os dois frameworks e a lógica por trás de cada um: o que perguntar, quando usar e como eles organizam a sua venda.</p></article>
+<article class="step" data-step="3"><p class="mono">Encontro 3</p><h3>Gatilhos mentais na reunião</h3><p>Quais gatilhos ativar numa reunião e como usar isso a seu favor, com base nos princípios de influência de Robert Cialdini.</p></article>
+<article class="step" data-step="4"><p class="mono">Encontro 4</p><h3>Desafie a perspectiva do cliente</h3><p>Como trazer um ponto de vista novo e questionar o que o cliente acredita, sem parecer vendedor.</p></article>
+<article class="step" data-step="5"><p class="mono">Encontro 5</p><h3>Faça isso como um especialista</h3><p>O que diferencia os vendedores medianos dos excelentes, e como juntar tudo o que você treinou no nível de quem é especialista.</p></article>
+<article class="step" data-step="6"><p class="mono">Depois do quinto encontro</p><h3>O card vira certificado</h3><p>Quem conclui recebe o Certificado de Conclusão. Os 10% com as maiores médias da turma, com média mínima de 8, recebem também o Certificado de Proficiência. E os melhores da turma são indicados às empresas parceiras para receber propostas.</p></article>
+</div>
+</div>
+<div class="jr" id="jr">
+<div class="stick">
+<div class="card3d" id="card" role="img" aria-label="Card do aluno, que mostra a nota e a posição no ranking a cada encontro e vira certificado no fim">
+<div class="face front">
+<div class="ctop"><span>SALES DRAFT</span><span class="sym"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span>TURMA 01</span></div>
+<div class="cname">Seu nome</div>
+<div class="cprog" id="cEnc">Antes do curso</div>
+<div class="cavg"><span class="big" id="cAvg">0,0</span><span class="lab">Nota<br>geral</span><span class="rk"><b id="cRank">–</b><span class="lab">Ranking<br>da turma</span></span></div>
+<svg class="chart" id="chart" viewBox="0 0 300 110" aria-hidden="true"></svg>
+<ul class="erows" id="cRows"></ul>
+<div class="ctag" id="cTag"><i></i><span>EM TREINAMENTO</span></div>
+</div>
+<div class="face back">
+<div class="ctop"><span>SALES DRAFT</span><span class="sym"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span>TURMA 01</span></div>
+<p class="ckind">CERTIFICADO DE CONCLUSÃO</p>
+<div class="cname">Seu nome</div>
+<p class="ctext">concluiu o treinamento de vendas ao vivo Sales Draft: cinco encontros, dez horas, com avaliação em roleplay, tarefas e provas.</p>
+<div class="cfoot"><div><b id="cFinal">9,5</b><span>Nota final</span></div><span>um programa de Fernando<span class="dot">.</span></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="light band" id="treinamento">
+<div class="wrap">
+<h2>Como é o treinamento</h2>
+<p class="serif">Teoria com prática, e tudo com nota.</p>
+<div class="grid3">
+<div><p class="mono">No encontro</p><ul class="ticks">
+<li><b>Ao vivo, no Teams</b><span>Cinco encontros de duas horas, das 19h às 21h, no Microsoft Teams.</span></li>
+<li><b>Roleplay em grupos</b><span>A turma é dividida em grupos para o roleplay, e os avaliadores acompanham.</span></li>
+<li><b>Tarefas</b><span>Tarefas feitas dentro do encontro, com nota.</span></li>
+</ul></div>
+<div><p class="mono">A avaliação</p><ul class="ticks">
+<li><b>Tudo tem nota e ranking</b><span>Roleplay, tarefas e provas: tudo é avaliado e conta para a sua posição no ranking da turma.</span></li>
+<li><b>Mais de um avaliador</b><span>Você é avaliado por mais de um instrutor. São 4 instrutores, todos gerentes de vendas.</span></li>
+<li><b>Feedback com pontos de melhoria</b><span>Você recebe comentários sobre o que fez e os pontos que precisa melhorar.</span></li>
+</ul></div>
+<div><p class="mono">Para casa</p><ul class="ticks">
+<li><b>Dever de casa</b><span>O que estudar, o que fazer e algo para montar.</span></li>
+<li><b>20 leituras</b><span>Resumos com os tópicos importantes e o que levar para casa.</span></li>
+<li><b>Planilha com IA</b><span>No fim do curso, a planilha de avaliação de reunião: a IA sugere a nota e os pontos de melhoria.</span></li>
+</ul></div>
+</div>
+<p class="also mute">Também incluídos: avaliação comportamental DISC, materiais de recomendação e a comunidade Sales Draft.</p>
+</div>
+</section>
+
+<section class="fog band" id="avaliacao">
+<div class="wrap two">
+<div>
+<h2>A nota mostra onde melhorar</h2>
+<p class="lead">Tudo o que você entrega tem nota e entra no ranking da turma. Você é avaliado por mais de um instrutor e recebe feedback com comentário e pontos de melhoria.</p>
+<div class="rule">Média final de 8 ou mais e lugar entre os <b>10%</b> com as maiores médias da turma: <b>Certificado de Proficiência</b>.</div>
+</div>
+<div>
+<p class="mono mute" style="margin-bottom:14px">O que tem nota</p>
+<ul class="crit">
+<li><b>Roleplay</b><span>Em grupos, com os avaliadores acompanhando.</span></li>
+<li><b>Tarefas</b><span>Feitas dentro dos encontros.</span></li>
+<li><b>Deveres de casa</b><span>O que estudar, o que fazer e algo para montar.</span></li>
+<li><b>Provas</b><span>Também entram no ranking da turma.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="light band" id="planilha">
+<div class="wrap two" style="align-items:center">
+<div>
+<p class="mono mute">Entregável do fim do curso</p>
+<h2>Avalie as suas próprias reuniões</h2>
+<p class="lead">No fim do curso, você recebe a planilha de avaliação de reunião, integrada com inteligência artificial. A IA sugere a nota e os pontos de melhoria, para você continuar se avaliando e dar o seu próprio feedback.</p>
+<ul class="facts mono"><li>Avaliação de reunião</li><li>IA sugere nota e melhorias</li><li>Para o seu próprio feedback</li></ul>
+<p class="mute lnote">Ilustração da planilha. O modelo final sai em breve.</p>
+</div>
+<div class="xfig" id="xfig" role="img" aria-label="Ilustração da planilha de avaliação de reunião: linha por linha, a IA sugere a nota e os pontos de melhoria">
+<div class="xsheet" id="xsheet">
+<div class="xbar"><span>PLANILHA DE AVALIAÇÃO DE REUNIÃO</span><span class="xai">IA SUGERE</span></div>
+<div class="xh"><span></span><span>CRITÉRIO</span><span class="xc">NOTA</span><span class="xc">MELHORIAS</span></div>
+<div class="xr"><span class="xn">1</span><span><i class="sk" style="--w:72%"></i></span><b>8,5</b><em><i style="--w:94%"></i><i style="--w:60%"></i></em></div>
+<div class="xr"><span class="xn">2</span><span><i class="sk" style="--w:58%"></i></span><b>7,0</b><em><i style="--w:80%"></i><i style="--w:46%"></i></em></div>
+<div class="xr"><span class="xn">3</span><span><i class="sk" style="--w:80%"></i></span><b>9,0</b><em><i style="--w:70%"></i><i style="--w:52%"></i></em></div>
+<div class="xr"><span class="xn">4</span><span><i class="sk" style="--w:64%"></i></span><b>6,5</b><em><i style="--w:96%"></i><i style="--w:72%"></i></em></div>
+<div class="xr"><span class="xn">5</span><span><i class="sk" style="--w:50%"></i></span><b>8,0</b><em><i style="--w:84%"></i><i style="--w:40%"></i></em></div>
+<div class="xs"><span></span><span>MÉDIA DA REUNIÃO</span><b>7,8</b><span></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dark band" id="certificados">
+<div class="wrap">
+<h2>Dois certificados</h2>
+<p class="lead mute">Um para quem conclui. Outro para quem se destaca.</p>
+<div class="certs">
+<div class="cert"><div class="conc">CERTIFICADO DE CONCLUSÃO</div><div><h3>Certificado de Conclusão</h3><p>Para todos que concluem o curso. Para colocar no currículo e no LinkedIn.</p></div></div>
+<div class="cert"><div class="selo" role="img" aria-label="Selo de Proficiência, 10%"><span>PROFICIÊNCIA</span><b>10%</b><span>SALES DRAFT</span></div><div><h3>Certificado de Proficiência Sales Draft (10%)</h3><p>Para os 10% com as maiores médias da turma, com média mínima de 8. Mostra que você não só concluiu: ficou entre os melhores pela nota.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="fog band" id="leituras">
+<div class="wrap">
+<div class="lhead">
+<h2>20 leituras que mudam a performance do vendedor</h2>
+<p class="lead">Você recebe o resumo de 20 livros, cada um com os tópicos importantes e um resumo para levar para casa. E materiais de recomendação para ir além.</p>
+</div>
+<div class="lib" id="lib">
+<div class="shelf"><div class="books" id="books"><i class="plank" aria-hidden="true"></i></div></div>
+<article class="sheet" aria-label="Formato de um resumo">
+<div class="ctop"><span id="shN" aria-live="polite">RESUMO 01 DE 20</span><span class="sym" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+<i class="sk t"></i><i class="sk a"></i>
+<p class="mono">Tópicos importantes</p>
+<ul class="skl"><li><i class="sk"></i></li><li><i class="sk"></i></li><li><i class="sk"></i></li><li><i class="sk"></i></li></ul>
+<div class="take"><p class="mono">Para levar para casa</p><i class="sk"></i><i class="sk s"></i></div>
+</article>
+</div>
+<p class="mute lnote">Formato do resumo. Toque num livro da estante para abrir outro. A lista dos 20 livros sai em breve.</p>
+</div>
+</section>
+
+<section class="dark band" id="comunidade">
+<div class="wrap two" style="align-items:center">
+<div>
+<h2>O curso acaba. A comunidade continua.</h2>
+<p class="lead">Todos que participam entram na comunidade Sales Draft e continuam recebendo conteúdos novos e atualizações.</p>
+<ul class="facts mono"><li>Conteúdos novos</li><li>Atualizações</li><li>Para todos que participam</li></ul>
+</div>
+<div class="cfig"><canvas id="cvC" role="img" aria-label="Quadro com 40 casas, uma para cada pessoa; um conteúdo novo desce sobre o quadro e acende todas as casas"></canvas></div>
+</div>
+</section>
+
+<section class="light band" id="quem-ensina">
+<div class="wrap two">
+<figure class="photo"><img src="img/fernando-palco.jpg" alt="Fernando falando ao microfone para uma plateia" width="760" height="950" loading="lazy"></figure>
+<div>
+<h2>Quem ensina vende</h2>
+<p class="lead">O Sales Draft é um programa do Fernando, que estrutura times comerciais e treina vendedores nas empresas.</p>
+<div class="nums">
+<div><b>+R$ 60 mi</b><span>em contratos B2B vendidos</span></div>
+<div><b>40 a 50%</b><span>de conversão média nos vendedores que desenvolveu</span></div>
+<div><b>+100</b><span>vendedores treinados por ele</span></div>
+<div><b>+35</b><span>empresas com treinamentos conduzidos</span></div>
+</div>
+<div class="team"><h3>Um time de 4 instrutores</h3><p class="mute">Todos são gerentes de vendas e acompanham a turma. Você é avaliado por mais de um deles.</p></div>
+</div>
+</div>
+</section>
+
+<section class="green band" id="bonus">
+<div class="wrap two">
+<div>
+<p class="mono mute">Bônus para quem conclui</p>
+<h2>O Draft Board</h2>
+<p class="serif">Treine. Seja avaliado. Seja escolhido.</p>
+<p class="lead">Quem conclui entra no Draft Board, a base de talentos que apresentamos a mais de 15 empresas parceiras, com oportunidades no Rio Grande do Sul, em Santa Catarina, em São Paulo e remotas.</p>
+<p class="best">Os melhores da turma são indicados às empresas parceiras para receber propostas.</p>
+<p class="mute">Não é promessa de emprego: é o seu perfil, com notas, ranking e avaliação, chegando a quem contrata.</p>
+<div class="acts"><a class="btn btn-s" href="#empresas">Sou empresa e quero receber perfis</a></div>
+</div>
+<div class="board" aria-hidden="true" id="miniBoard"></div>
+</div>
+</section>
+
+<section class="light band" id="preco">
+<div class="wrap price">
+<div>
+<h2>Quanto custa</h2>
+<p class="lead">Um valor único pelo curso completo, com tudo incluído.</p>
+<p class="mute">Data e número de vagas da Turma 01: em breve.</p>
+</div>
+<div class="ptag">
+<p class="mono mute">Turma 01</p>
+<div class="val">R$ 290</div>
+<ul>
+<li>5 encontros ao vivo, das 19h às 21h, no Teams</li>
+<li>Roleplay em grupos, simulação de follow-up, tarefas, deveres de casa e provas, tudo com nota e ranking</li>
+<li>Feedback com pontos de melhoria, de mais de um instrutor, num time de 4 gerentes de vendas</li>
+<li>Avaliação comportamental DISC</li>
+<li>Planilha de avaliação de reunião, com IA que sugere nota e melhorias</li>
+<li>Resumos de 20 livros e materiais de recomendação</li>
+<li>Comunidade Sales Draft, com conteúdos novos</li>
+<li>Certificado de Conclusão e chance de Proficiência</li>
+<li>Bônus: lugar no Draft Board</li>
+</ul>
+<div class="acts"><a class="btn btn-p" href="#preco" id="buy">Quero entrar na Turma 01</a></div>
+<p class="mute" id="buyMsg" hidden style="margin-top:14px;font-size:15px">Protótipo: o pagamento ainda não está ligado.</p>
+</div>
+</div>
+</section>
+
+<section class="fog band" id="perguntas">
+<div class="wrap">
+<h2>Perguntas frequentes</h2>
+<div style="max-width:860px;margin-top:24px">
+<details><summary>O curso é para quem está começando?</summary><p>É para profissionais de vendas, de SDR a liderança comercial. Quem está começando pode entrar: a avaliação é a mesma para todos.</p></details>
+<details><summary>Como são as aulas?</summary><p>Ao vivo, no Microsoft Teams, das 19h às 21h. São cinco encontros de duas horas, com um tema em cada um. No roleplay, a turma é dividida em grupos, e os avaliadores acompanham.</p></details>
+<details><summary>Tem dever de casa?</summary><p>Tem. Além das tarefas dentro dos encontros, há deveres de casa: o que estudar, o que fazer e algo para montar.</p></details>
+<details><summary>Como funciona a avaliação?</summary><p>Roleplay, tarefas e provas têm nota e entram no ranking da turma. Você é avaliado por mais de um instrutor, e todos os instrutores são gerentes de vendas. Você recebe feedback com comentário e pontos de melhoria. A média final define quem recebe o Certificado de Proficiência.</p></details>
+<details><summary>Quem recebe certificado?</summary><p>Todos que concluem recebem o Certificado de Conclusão. Os 10% com as maiores médias da turma, com média mínima de 8, recebem também o Certificado de Proficiência Sales Draft.</p></details>
+<details><summary>O que eu levo no fim do curso?</summary><p>Entre os entregáveis do fim do curso está a planilha de avaliação de reunião, integrada com inteligência artificial. A IA sugere a nota e os pontos de melhoria, para você continuar se avaliando e dar o seu próprio feedback.</p></details>
+<details><summary>O que vem nas 20 leituras?</summary><p>O resumo de 20 livros que mudam a performance do vendedor, cada um com os tópicos importantes e um resumo para levar para casa. Você recebe também materiais de recomendação.</p></details>
+<details><summary>O que é a comunidade?</summary><p>Todos que participam entram na comunidade Sales Draft e continuam recebendo conteúdos novos e atualizações.</p></details>
+<details><summary>O que é o Draft Board?</summary><p>É um bônus: a base de talentos que apresentamos a mais de 15 empresas parceiras. Os melhores da turma são indicados para receber propostas. Não é promessa de emprego.</p></details>
+<details><summary>Quanto custa?</summary><p>R$ 290 pelo curso completo.</p></details>
+</div>
+</div>
+</section>
+
+<section class="dark band">
+<div class="wrap">
+<h2>Treine com quem vende. Saia certificado.</h2>
+<div class="acts"><a class="btn btn-p" href="#preco">Quero entrar na Turma 01</a></div>
+</div>
+</section>
+</main>
+
+<main id="empresas" hidden>
+<section class="dark">
+<div class="wrap ehero">
+<div>
+<p class="mono mute">Para empresas</p>
+<h1 class="h1s">Escolha seu próximo vendedor entre quem já foi avaliado.</h1>
+<p class="lead">O draft dos profissionais de vendas. Cada turma passa por cinco encontros com roleplay, tarefas e provas, tudo com nota e ranking, avaliado por gerentes de vendas. Você recebe os perfis e só paga se contratar.</p>
+<div class="acts"><a class="btn btn-p" href="#contato-empresa">Quero receber perfis</a></div>
+<ul class="facts mono"><li>Mais de 15 empresas parceiras</li><li>RS, SC, SP e remoto</li></ul>
+</div>
+<div class="bfig"><canvas id="cvB" aria-label="Quadro com 40 casas em perspectiva; quatro delas sobem em laranja: os 10% da turma"></canvas></div>
+</div>
+</section>
+
+<section class="light band">
+<div class="wrap two">
+<div>
+<h2>O que vem em cada perfil</h2>
+<p class="lead">Notas, posição no ranking da turma, perfil DISC e o parecer de quem avaliou. Você conhece a pessoa antes da primeira entrevista.</p>
+<p class="mute">Perfil de exemplo.</p>
+</div>
+<div class="pcards">
+<div class="face">
+<div class="ctop"><span>SALES DRAFT</span><span>TURMA 01</span></div>
+<div class="cname">Camila Rocha</div>
+<div class="crole">Executiva de contas B2B</div>
+<div class="cavg"><span class="big">8,6</span><span class="lab">Média<br>final</span><span class="rk"><b>2º</b><span class="lab">Ranking<br>da turma</span></span></div>
+<ul class="crows" id="pRows"></ul>
+<div class="ctag" style="background:var(--verde)"><i></i>PROFICIÊNCIA</div>
+</div>
+<div class="face back" style="transform:none">
+<div class="ctop"><span>PERFIL DISC</span><span>TURMA 01</span></div>
+<div class="cname">Camila Rocha</div>
+<div class="disc" id="pDisc"></div>
+<div class="parecer" aria-label="Parecer de quem avaliou"><span class="plab">Parecer de quem avaliou</span><i class="sk"></i><i class="sk"></i><i class="sk s"></i></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="fog band">
+<div class="wrap">
+<h2>Como funciona</h2>
+<ol class="flow">
+<li><p class="mono">Passo 1</p><h3>A turma treina</h3><p class="mute">Cinco encontros ao vivo, com roleplay em grupos, tarefas, deveres de casa e provas.</p></li>
+<li><p class="mono">Passo 2</p><h3>Todos são avaliados</h3><p class="mute">Tudo com nota e ranking, por mais de um instrutor, com perfil DISC e parecer.</p></li>
+<li><p class="mono">Passo 3</p><h3>Você recebe os perfis</h3><p class="mute">Com os melhores da turma em destaque.</p></li>
+<li><p class="mono">Passo 4</p><h3>Você contrata</h3><p class="mute">Faz a proposta para quem quiser e só paga se contratar.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="green band">
+<div class="wrap two">
+<div>
+<h2>Quanto custa</h2>
+<p class="serif">Receber os perfis não custa nada.</p>
+</div>
+<div>
+<p class="lead">Você paga um salário fixo da pessoa contratada, só no momento da contratação.</p>
+<p class="mute">Se a pessoa sair em até 30 dias, indicamos outra sem custo.</p>
+</div>
+</div>
+</section>
+
+<section class="light band" id="contato-empresa">
+<div class="wrap">
+<h2>Quero receber perfis</h2>
+<p class="lead mute">Conte o que você contrata. A gente entra em contato com os perfis da próxima turma.</p>
+<form id="fEmp" novalidate>
+<label>Nome<input id="fNome" name="nome" autocomplete="name" required></label>
+<label>Empresa<input id="fEmpresa" name="empresa" autocomplete="organization" required></label>
+<label>E-mail<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+<label>WhatsApp<input id="fWhats" name="whatsapp" type="tel" autocomplete="tel"></label>
+<label class="full">Cargo que você mais contrata<select id="fCargo" name="cargo"><option>SDR</option><option>Vendedor</option><option>Gerente de contas</option><option>Key account</option><option>Liderança comercial</option></select></label>
+<fieldset><legend>Onde</legend><label><input type="checkbox" name="regiao" value="RS">RS</label><label><input type="checkbox" name="regiao" value="SC">SC</label><label><input type="checkbox" name="regiao" value="SP">SP</label><label><input type="checkbox" name="regiao" value="Remoto">Remoto</label></fieldset>
+<div class="full"><button class="btn btn-p" type="submit">Quero receber perfis</button></div>
+<p class="sent" id="fMsg" role="status" hidden></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="dark">
+<div class="wrap">
+<div>
+<a class="logo" href="#"><span class="sym" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span>SALES<br>DRAFT</span></a>
+<p class="mono mute" style="margin-top:14px">um programa de Fernando<span class="dot">.</span></p>
+</div>
+<nav aria-label="Rodapé"><a href="#aprender">O curso</a><a href="#leituras">Leituras</a><a href="#comunidade">Comunidade</a><a href="#certificados">Certificados</a><a href="#preco">Preço</a><a href="#empresas">Para empresas</a><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a></nav>
+<p class="proto">Protótipo. Data, vagas, lista de leituras e contatos ainda em definição.</p>
+</div>
+</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=v=>v.toFixed(1).replace('.',',');
+const evo={"Roleplay":[0,4,5.5,7,8.5,9.5],"Tarefas":[0,5,6.5,7.5,8.5,9.5],"Dever de casa":[0,4.5,6,7.5,8.5,9.5],"Provas":[0,3.5,5,6.5,8,9.5]};
+const names=Object.keys(evo);
+const geral=[0,1,2,3,4,5].map(k=>names.reduce((a,n)=>a+evo[n][k],0)/names.length);
+const rank=[0,22,14,9,5,3];
+
+/* rotas: #empresas mostra a página para empresas; o resto é a home */
+const home=document.getElementById('home'),emp=document.getElementById('empresas');
+const navEmp=document.getElementById('navEmp'),navCta=document.getElementById('navCta');
+const route=()=>{
+  const h=location.hash.slice(1);const isEmp=h==='empresas'||h==='contato-empresa';
+  home.hidden=isEmp;emp.hidden=!isEmp;
+  if(isEmp){navEmp.innerHTML='<span class="lg">Para profissionais</span><span class="sm">Profissionais</span>';navEmp.href='#';navEmp.setAttribute('aria-current','page');navCta.textContent='Receber perfis';navCta.href='#contato-empresa';if(h==='empresas')window.scrollTo(0,0);else document.getElementById(h).scrollIntoView();}
+  else{navEmp.innerHTML='<span class="lg">Para empresas</span><span class="sm">Empresas</span>';navEmp.href='#empresas';navEmp.removeAttribute('aria-current');navCta.textContent='Quero entrar';navCta.href='#preco';const el=h&&document.getElementById(h);if(el)el.scrollIntoView();else if(!h)window.scrollTo(0,0);}
+};
+addEventListener('hashchange',()=>{route();if(typeof pick==='function')pick();});route();
+
+/* card do aluno: nota e ranking mudam a cada encontro e o card vira certificado */
+const card=document.getElementById('card'),rowsEl=document.getElementById('cRows'),chart=document.getElementById('chart');
+const cEnc=document.getElementById('cEnc'),cAvg=document.getElementById('cAvg'),cRank=document.getElementById('cRank'),cTag=document.querySelector('#cTag span');
+document.getElementById('cFinal').textContent=fmt(geral[5]);
+rowsEl.innerHTML=names.map(n=>'<li class="off"><span>'+n+'</span><s><i></i></s><b>0,0</b></li>').join('');
+const rowEls=[...rowsEl.children];
+const X=i=>10+i*56,Yv=v=>102-v*9.2;
+chart.innerHTML='<line class="ax" x1="0" x2="300" y1="'+Yv(0)+'" y2="'+Yv(0)+'"/><line class="cut" x1="0" x2="300" y1="'+Yv(8)+'" y2="'+Yv(8)+'"/><polyline class="ln" id="pl" points=""/>'+geral.map((v,i)=>'<circle class="pt" cx="'+X(i)+'" cy="'+Yv(v)+'" r="4.5"/>').join('');
+const pl=document.getElementById('pl'),pts=[...chart.querySelectorAll('.pt')];
+document.querySelectorAll('.step').forEach(st=>{const k=+st.dataset.step;if(k>=1&&k<=5){const g=document.createElement('p');g.className='mono gain';g.textContent='Nota geral: de '+fmt(geral[k-1])+' para '+fmt(geral[k])+' · '+rank[k]+'º no ranking';st.appendChild(g);}});
+let shown=-1,flipT=0,curV=0,tw=0;
+const tween=to=>{cancelAnimationFrame(tw);if(reduce){curV=to;cAvg.textContent=fmt(to);return;}const from=curV,t0=performance.now();const st=now=>{const q=Math.min(1,(now-t0)/700),e=1-Math.pow(1-q,3);curV=from+(to-from)*e;cAvg.textContent=fmt(curV);if(q<1)tw=requestAnimationFrame(st);};tw=requestAnimationFrame(st);};
+const render=k=>{
+  const n=Math.min(k,5),up=k>shown;
+  cEnc.textContent=n===0?'Antes do curso':'Depois do encontro '+n+' de 5';
+  tween(geral[n]);cRank.textContent=n===0?'–':rank[n]+'º';
+  rowEls.forEach((li,i)=>{const v=evo[names[i]][n];li.querySelector('i').style.width=(v*10)+'%';li.querySelector('b').textContent=fmt(v);li.classList.toggle('off',n===0);li.classList.remove('new');if(up&&n>0&&k<=5){void li.offsetWidth;li.classList.add('new');}});
+  pl.setAttribute('points',geral.slice(0,n+1).map((v,i)=>X(i)+','+Yv(v)).join(' '));
+  pts.forEach((c,i)=>c.classList.toggle('on',i<=n));
+  cTag.textContent=n<5?'EM TREINAMENTO':'5 DE 5 CONCLUÍDOS';
+  flipT=k>=6?180:0;shown=k;
+};
+render(0);
+const steps=[...document.querySelectorAll('.step')];
+const pick=()=>{if(home.hidden)return;let k=0;const line=innerHeight*.6;for(const s of steps){if(s.getBoundingClientRect().top<line)k=+s.dataset.step;}if(k!==shown)render(k);};
+addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});pick();
+const fit=()=>{card.style.fontSize=(card.clientWidth/300*16)+'px';};const roCard=new ResizeObserver(fit);roCard.observe(card);
+const jr=document.getElementById('jr');let tx=0,ty=0,rx=0,ry=0,flip=0,hover=false;
+jr.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=card.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;tx=Math.max(-.6,Math.min(.6,px))*30;ty=-Math.max(-.6,Math.min(.6,py))*22;hover=true;card.style.setProperty('--mx',(50+px*90)+'%');card.style.setProperty('--my',(50+py*90)+'%');});
+jr.addEventListener('pointerleave',()=>{hover=false;});
+
+/* estante: 20 resumos; tocar num livro abre a folha dele */
+const pal=[['#0e0e0c','#bdb8ae'],['#1a3834','#ffffff'],['#e4e2dc','#55655f'],['#1a1a17','#bdb8ae'],['#bdb8ae','#0e0e0c'],['#ffffff','#55655f']];
+const hs=[92,84,97,78,88,100,82,90,76,94,86,98,80,92,84,88,96,79,90,85];
+const ws=[1.1,.9,1.2,1,.85,1.15,1,.95,1.25,.9,1.05,1,1.2,.9,1,1.1,.95,1.15,.9,1.05];
+const cs=[0,2,1,4,3,5,0,1,2,3,4,0,5,1,2,0,3,4,1,2];
+const books=document.getElementById('books'),lib=document.getElementById('lib'),shN=document.getElementById('shN');
+books.insertAdjacentHTML('beforeend',hs.map((h,i)=>{const [c,t]=pal[cs[i]];const n=String(i+1).padStart(2,'0');return '<button class="bk'+(i===0?' on':'')+'" type="button" aria-label="Resumo '+(i+1)+' de 20" aria-pressed="'+(i===0)+'" style="--h:'+h+'%;--w:'+ws[i]+';--c:'+c+';--t:'+t+';--i:'+i+'"><span class="tp"></span><span class="sp"><b>'+n+'</b><em>RESUMO</em><i></i></span></button>';}).join(''));
+const bks=[...books.querySelectorAll('.bk')];
+bks.forEach((b,i)=>b.addEventListener('click',()=>{bks.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b);});shN.textContent='RESUMO '+String(i+1).padStart(2,'0')+' DE 20';}));
+if(reduce)lib.classList.add('in','ready');
+else{const ioL=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){lib.classList.add('in');setTimeout(()=>lib.classList.add('ready'),1600);ioL.disconnect();}},{threshold:.3});ioL.observe(lib);}
+
+/* planilha: a linha avaliada sobe e a IA sugere a nota e os pontos de melhoria */
+const xfig=document.getElementById('xfig'),xsheet=document.getElementById('xsheet'),xrows=[...xsheet.querySelectorAll('.xr')],xsum=xsheet.querySelector('.xs');
+let xs=-1,xtimer=0;
+const xset=k=>{xs=k;xrows.forEach((r,i)=>{r.classList.toggle('on',i===k);r.classList.toggle('done',i<k);});xsum.classList.toggle('on',k>=xrows.length);};
+const xtick=()=>xset(xs>=xrows.length+2?-1:xs+1);
+if(reduce)xset(xrows.length);
+else{
+  new IntersectionObserver(es=>{for(const e of es){clearInterval(xtimer);if(e.isIntersecting){xtick();xtimer=setInterval(xtick,1100);}}},{threshold:.35}).observe(xfig);
+  xfig.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=xfig.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;xsheet.style.setProperty('--xrx',(20-py*14).toFixed(1)+'deg');xsheet.style.setProperty('--xry',(-16+px*20).toFixed(1)+'deg');});
+  xfig.addEventListener('pointerleave',()=>{xsheet.style.removeProperty('--xrx');xsheet.style.removeProperty('--xry');});
+}
+
+/* desenho em perspectiva, usado no quadro das empresas e no da comunidade */
+const poly=(ctx,p,fill,stroke)=>{ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();};
+const cam=(W,H,yaw,pitch,D,f,cyFrac)=>{const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);return (x,y,z)=>{const X2=x*cy-z*sy,Z=x*sy+z*cy,Y2=y*cp+Z*sp,Z2=-y*sp+Z*cp+D;return [W/2+f*X2/Z2,H*cyFrac-f*Y2/Z2,Z2];};};
+const c4=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
+const sides=(ctx,bot,top,fill,stroke)=>{[0,1,2,3].map(n=>{const m=(n+1)%4;return {p:[bot[n],bot[m],top[m],top[n]],d:(bot[n][2]+bot[m][2])/2};}).sort((a,b)=>b.d-a.d).forEach(s=>poly(ctx,s.p,fill,stroke));};
+const canvasState=cv=>{const ctx=cv.getContext('2d'),s={cv,ctx,W:0,H:0,mx:0,my:0,sx:0,sy:0};const size=()=>{const d=Math.min(2,devicePixelRatio||1);s.W=cv.clientWidth;s.H=cv.clientHeight;cv.width=Math.round(s.W*d);cv.height=Math.round(s.H*d);ctx.setTransform(d,0,0,d,0,0);};s.ro=new ResizeObserver(size);s.ro.observe(cv);return s;};
+
+/* quadro do draft, página para empresas */
+const bs=canvasState(document.getElementById('cvB'));
+bs.cv.parentElement.addEventListener('pointermove',e=>{const r=bs.cv.getBoundingClientRect();bs.mx=(e.clientX-r.left)/r.width-.5;bs.my=(e.clientY-r.top)/r.height-.5;});
+bs.cv.parentElement.addEventListener('pointerleave',()=>{bs.mx=0;bs.my=0;});
+const picks=new Set([3,12,21,33]);
+const drawBoard=t=>{
+  const {W,H,ctx}=bs;if(!W)return;ctx.clearRect(0,0,W,H);bs.sx+=(bs.mx-bs.sx)*.06;bs.sy+=(bs.my-bs.sy)*.06;
+  const pr=cam(W,H,Math.sin(t*.25)*.45+bs.sx*.7,.95+bs.sy*.3,12,Math.min(W*1.05,H*1.45),.48);
+  const tiles=[];for(let j=0;j<5;j++){for(let i=0;i<8;i++){const k=j*8+i,x=(i-3.5)*1.25,z=(j-2)*1.25,pk=picks.has(k);tiles.push({x,z,pk,h:pk?.25+.85*(.5+.5*Math.sin(t*1.3+k)):0,d:pr(x,0,z)[2]});}}
+  tiles.sort((a,b)=>b.d-a.d);
+  for(const tl of tiles){const top=c4.map(([a,b])=>pr(tl.x+a,tl.h,tl.z+b));
+    if(tl.pk){sides(ctx,c4.map(([a,b])=>pr(tl.x+a,0,tl.z+b)),top,'#8f3d10','#d9692b');poly(ctx,top,'#d9692b','#f2925a');}
+    else poly(ctx,top,'rgba(255,255,255,.05)','rgba(255,255,255,.28)');}
+};
+
+/* comunidade: um conteúdo novo desce sobre o quadro e acende todas as casas */
+const cs2=canvasState(document.getElementById('cvC'));
+const drawComm=t=>{
+  const {W,H,ctx}=cs2;if(!W)return;ctx.clearRect(0,0,W,H);
+  const pr=cam(W,H,.5+Math.sin(t*.18)*.12,.8,13,Math.min(W*(W<600?.95:1.3),H*1.75),.57);
+  const P=4.6,ph=(t%P)/P,fall=Math.min(1,ph/.42),e=1-Math.pow(1-fall,3),sh=4.4-4.25*e,since=ph<.42?-1:(ph-.42)*P,R=since<0?-9:since*5;
+  const tiles=[];
+  for(let j=0;j<5;j++)for(let i=0;i<8;i++){const x=(i-3.5)*1.25,z=(j-2)*1.25,dd=Math.hypot(x,z);const w=since<0?0:Math.max(0,1-Math.abs(dd-R)/1.2);const tr=since<0||dd>R?0:Math.max(0,.3-(R-dd)*.09);tiles.push({x,z,w,tr,h:w*.32,d:pr(x,0,z)[2]});}
+  tiles.sort((a,b)=>b.d-a.d);
+  for(const tl of tiles){const top=c4.map(([a,b])=>pr(tl.x+a*.92,tl.h,tl.z+b*.92));const a=Math.max(tl.w,tl.tr);
+    if(tl.h>.02)sides(ctx,c4.map(([a2,b])=>pr(tl.x+a2*.92,0,tl.z+b*.92)),top,'rgba(143,61,16,'+(.4+tl.w*.6).toFixed(3)+')','rgba(217,105,43,'+tl.w.toFixed(3)+')');
+    poly(ctx,top,a>0?'rgba(217,105,43,'+(a*.9+.05).toFixed(3)+')':'rgba(255,255,255,.05)',a>0?'rgba(242,146,90,'+Math.min(1,a+.3).toFixed(3)+')':'rgba(255,255,255,.28)');}
+  const al=since<0?1:Math.max(0,1-since*2.2);if(al<=0)return;
+  ctx.globalAlpha=al;
+  const ang=(1-e)*1.3,ca=Math.cos(ang),sa=Math.sin(ang),rot=(a,b)=>[a*ca-b*sa,a*sa+b*ca],sw=1.5,sd=1.05,rect=[[-sw,-sd],[sw,-sd],[sw,sd],[-sw,sd]];
+  poly(ctx,rect.map(([a,b])=>{const [u,v]=rot(a,b);return pr(u,0,v);}),'rgba(0,0,0,'+(.15+.35*e).toFixed(3)+')','rgba(0,0,0,0)');
+  poly(ctx,rect.map(([a,b])=>{const [u,v]=rot(a,b);return pr(u,sh,v);}),'#f4f3f0','#d9692b');
+  [[-.62,.9,'#d9692b',3],[-.2,.75,'rgba(14,14,12,.35)',2],[.18,.85,'rgba(14,14,12,.35)',2],[.56,.55,'rgba(14,14,12,.35)',2]].forEach(([zz,len,col,lw])=>{const x0=-sw+.3,x1=x0+(2*sw-.6)*len;const [a0,b0]=rot(x0,zz),[a1,b1]=rot(x1,zz);const p0=pr(a0,sh,b0),p1=pr(a1,sh,b1);ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke();});
+  ctx.globalAlpha=1;
+};
+
+/* conteúdos repetidos montados por dados */
+document.getElementById('pRows').innerHTML=[["Roleplay",8.5],["Tarefas",9],["Dever de casa",8.5],["Provas",8.5]].map(([k,v])=>'<li><span>'+k+'</span><b>'+fmt(v)+'</b></li>').join('');
+document.getElementById('pDisc').innerHTML=[["D",72],["I",58],["S",31],["C",44]].map(([k,v])=>'<div><b>'+k+'</b><span><i style="width:'+v+'%"></i></span><em>'+v+'</em></div>').join('');
+document.getElementById('miniBoard').innerHTML=Array.from({length:24},(_,i)=>'<i class="'+([2,9,19].includes(i)?'k':'')+'"></i>').join('');
+document.querySelectorAll('.pcards .face').forEach(f=>{const ro=new ResizeObserver(()=>{f.style.fontSize=(f.clientWidth/300*16)+'px';});ro.observe(f);});
+
+/* formulário e botão de compra do protótipo */
+document.getElementById('fEmp').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('fMsg');const ok=document.getElementById('fNome').value.trim()&&document.getElementById('fEmpresa').value.trim()&&/.+@.+\..+/.test(document.getElementById('fEmail').value);m.hidden=false;m.textContent=ok?'Protótipo: o envio ainda não está ligado. No site final, este pedido chega no seu e-mail.':'Preencha nome, empresa e um e-mail válido.';});
+document.getElementById('buy').addEventListener('click',e=>{e.preventDefault();document.getElementById('buyMsg').hidden=false;});
+
+/* um laço só, para o card e os quadros, quando estão na tela */
+const vis=new Map();const io=new IntersectionObserver(es=>{for(const e of es)vis.set(e.target,e.isIntersecting);});io.observe(jr);io.observe(bs.cv);io.observe(cs2.cv);
+const t0=performance.now();
+const loop=now=>{const t=(now-t0)/1000;
+  if(vis.get(jr)){if(!hover&&!reduce){tx=Math.sin(t*.6)*12;ty=Math.cos(t*.5)*6;card.style.setProperty('--mx',(50+Math.sin(t*.6)*40)+'%');}
+    rx+=(ty-rx)*.08;ry+=(tx-ry)*.08;flip+=(flipT-flip)*(reduce?1:.09);card.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+(ry+flip).toFixed(2)+'deg)';}
+  if(vis.get(bs.cv))drawBoard(reduce?2:t);
+  if(vis.get(cs2.cv))drawComm(reduce?2.6:t);
+  requestAnimationFrame(loop);};
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
