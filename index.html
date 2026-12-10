@@ -456,7 +456,7 @@ fieldset input{min-height:auto;width:20px;height:20px;accent-color:var(--preto)}
 <div class="take"><p class="mono">Para levar para casa</p><i class="sk"></i><i class="sk s"></i></div>
 </article>
 </div>
-<p class="mute lnote">Formato do resumo. Toque num livro da estante para abrir outro. A lista dos 20 livros sai em breve.</p>
+<p class="mute lnote">Formato do resumo. Toque num livro da estante para abrir outro.</p>
 </div>
 </section>
 
@@ -624,13 +624,13 @@ fieldset input{min-height:auto;width:20px;height:20px;accent-color:var(--preto)}
 <section class="light band" id="contato-empresa">
 <div class="wrap">
 <h2>Quero receber perfis</h2>
-<p class="lead mute">Conte o que você contrata. Ao enviar, abrimos uma conversa no WhatsApp com o Fernando, já com os seus dados.</p>
+<p class="lead mute">Ao enviar, abrimos uma conversa no WhatsApp com o Fernando, já com os seus dados.</p>
 <form id="fEmp" novalidate>
-<label>Nome<input id="fNome" name="nome" autocomplete="name" required></label>
+<label>Seu nome<input id="fNome" name="nome" autocomplete="name" required></label>
 <label>Empresa<input id="fEmpresa" name="empresa" autocomplete="organization" required></label>
+<label>Segmento<input id="fSeg" name="segmento" required></label>
 <label>E-mail<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
-<label>Cargo que você mais contrata<select id="fCargo" name="cargo"><option>SDR</option><option>Vendedor</option><option>Gerente de contas</option><option>Key account</option><option>Liderança comercial</option></select></label>
-<fieldset><legend>Onde</legend><label><input type="checkbox" name="regiao" value="RS">RS</label><label><input type="checkbox" name="regiao" value="SC">SC</label><label><input type="checkbox" name="regiao" value="SP">SP</label><label><input type="checkbox" name="regiao" value="Remoto">Remoto</label></fieldset>
+<fieldset><legend>Quantas contratações para o time de vendas vocês fazem por mês?</legend><label><input type="radio" name="contratacoes" value="De 1 a 3" required>De 1 a 3</label><label><input type="radio" name="contratacoes" value="4 ou mais">4 ou mais</label></fieldset>
 <div class="full"><button class="btn btn-p" type="submit">Enviar pelo WhatsApp</button></div>
 <p class="sent" id="fMsg" role="status" hidden></p>
 </form>
@@ -776,9 +776,9 @@ document.querySelectorAll('.pcards .face').forEach(f=>{const ro=new ResizeObserv
 /* formulário e botão de compra do protótipo */
 document.getElementById('fEmp').addEventListener('submit',e=>{
   e.preventDefault();const v=id=>document.getElementById(id).value.trim();const m=document.getElementById('fMsg');m.hidden=false;
-  if(!(v('fNome')&&v('fEmpresa')&&/.+@.+\..+/.test(v('fEmail')))){m.textContent='Preencha nome, empresa e um e-mail válido.';return;}
-  const onde=[...document.querySelectorAll('input[name=regiao]:checked')].map(c=>c.value).join(', ')||'não informado';
-  const txt='Olá, Fernando! Vim pelo site do Sales Draft, na página para empresas, e quero receber perfis.\n\nNome: '+v('fNome')+'\nEmpresa: '+v('fEmpresa')+'\nE-mail: '+v('fEmail')+'\nCargo que mais contrata: '+v('fCargo')+'\nOnde: '+onde;
+  const ct=document.querySelector('input[name=contratacoes]:checked');
+  if(!(v('fNome')&&v('fEmpresa')&&v('fSeg')&&/.+@.+\..+/.test(v('fEmail'))&&ct)){m.textContent='Preencha todos os campos e escolha quantas contratações vocês fazem por mês.';return;}
+  const txt='Olá, Fernando! Vim pelo site do Sales Draft, na página para empresas, e quero receber perfis.\n\nNome: '+v('fNome')+'\nEmpresa: '+v('fEmpresa')+'\nSegmento: '+v('fSeg')+'\nE-mail: '+v('fEmail')+'\nContratações para o time de vendas por mês: '+ct.value;
   const url='https://wa.me/5555991164489?text='+encodeURIComponent(txt);
   const w=window.open(url,'_blank');if(w)w.opener=null;else location.href=url;
   m.textContent='Abrimos o WhatsApp com os seus dados. É só enviar a mensagem.';
