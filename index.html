@@ -524,8 +524,8 @@ fieldset input{min-height:auto;width:20px;height:20px;accent-color:var(--preto)}
 <li>Certificado de Conclusão e chance de Proficiência</li>
 <li>Bônus: lugar no Draft Board</li>
 </ul>
-<div class="acts"><a class="btn btn-p" href="#preco" id="buy">Quero entrar na Turma 01</a></div>
-<p class="mute" id="buyMsg" hidden style="margin-top:14px;font-size:15px">Protótipo: o pagamento ainda não está ligado.</p>
+<div class="acts"><a class="btn btn-p" href="https://wa.me/5555991164489?text=Ol%C3%A1%2C%20Fernando%21%20Vim%20pelo%20site%20do%20Sales%20Draft%20e%20quero%20entrar%20na%20Turma%2001." target="_blank" rel="noopener">Quero entrar na Turma 01</a></div>
+<p class="mute" style="margin-top:14px;font-size:15px">O botão abre uma conversa no WhatsApp com o Fernando.</p>
 </div>
 </div>
 </section>
@@ -624,15 +624,14 @@ fieldset input{min-height:auto;width:20px;height:20px;accent-color:var(--preto)}
 <section class="light band" id="contato-empresa">
 <div class="wrap">
 <h2>Quero receber perfis</h2>
-<p class="lead mute">Conte o que você contrata. A gente entra em contato com os perfis da próxima turma.</p>
+<p class="lead mute">Conte o que você contrata. Ao enviar, abrimos uma conversa no WhatsApp com o Fernando, já com os seus dados.</p>
 <form id="fEmp" novalidate>
 <label>Nome<input id="fNome" name="nome" autocomplete="name" required></label>
 <label>Empresa<input id="fEmpresa" name="empresa" autocomplete="organization" required></label>
 <label>E-mail<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
-<label>WhatsApp<input id="fWhats" name="whatsapp" type="tel" autocomplete="tel"></label>
-<label class="full">Cargo que você mais contrata<select id="fCargo" name="cargo"><option>SDR</option><option>Vendedor</option><option>Gerente de contas</option><option>Key account</option><option>Liderança comercial</option></select></label>
+<label>Cargo que você mais contrata<select id="fCargo" name="cargo"><option>SDR</option><option>Vendedor</option><option>Gerente de contas</option><option>Key account</option><option>Liderança comercial</option></select></label>
 <fieldset><legend>Onde</legend><label><input type="checkbox" name="regiao" value="RS">RS</label><label><input type="checkbox" name="regiao" value="SC">SC</label><label><input type="checkbox" name="regiao" value="SP">SP</label><label><input type="checkbox" name="regiao" value="Remoto">Remoto</label></fieldset>
-<div class="full"><button class="btn btn-p" type="submit">Quero receber perfis</button></div>
+<div class="full"><button class="btn btn-p" type="submit">Enviar pelo WhatsApp</button></div>
 <p class="sent" id="fMsg" role="status" hidden></p>
 </form>
 </div>
@@ -645,8 +644,8 @@ fieldset input{min-height:auto;width:20px;height:20px;accent-color:var(--preto)}
 <a class="logo" href="#"><span class="sym" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span>SALES<br>DRAFT</span></a>
 <p class="mono mute" style="margin-top:14px">um programa de Fernando<span class="dot">.</span></p>
 </div>
-<nav aria-label="Rodapé"><a href="#aprender">O curso</a><a href="#leituras">Leituras</a><a href="#comunidade">Comunidade</a><a href="#certificados">Certificados</a><a href="#preco">Preço</a><a href="#empresas">Para empresas</a><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a></nav>
-<p class="proto">Protótipo. Data, vagas, lista de leituras e contatos ainda em definição.</p>
+<nav aria-label="Rodapé"><a href="#aprender">O curso</a><a href="#leituras">Leituras</a><a href="#comunidade">Comunidade</a><a href="#certificados">Certificados</a><a href="#preco">Preço</a><a href="#empresas">Para empresas</a><a href="https://wa.me/5555991164489?text=Ol%C3%A1%2C%20Fernando%21%20Vim%20pelo%20site%20do%20Sales%20Draft." target="_blank" rel="noopener">WhatsApp</a><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a></nav>
+<p class="proto">Protótipo. Data, vagas e lista de leituras ainda em definição.</p>
 </div>
 </footer>
 
@@ -775,8 +774,15 @@ document.getElementById('miniBoard').innerHTML=Array.from({length:24},(_,i)=>'<i
 document.querySelectorAll('.pcards .face').forEach(f=>{const ro=new ResizeObserver(()=>{f.style.fontSize=(f.clientWidth/300*16)+'px';});ro.observe(f);});
 
 /* formulário e botão de compra do protótipo */
-document.getElementById('fEmp').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('fMsg');const ok=document.getElementById('fNome').value.trim()&&document.getElementById('fEmpresa').value.trim()&&/.+@.+\..+/.test(document.getElementById('fEmail').value);m.hidden=false;m.textContent=ok?'Protótipo: o envio ainda não está ligado. No site final, este pedido chega no seu e-mail.':'Preencha nome, empresa e um e-mail válido.';});
-document.getElementById('buy').addEventListener('click',e=>{e.preventDefault();document.getElementById('buyMsg').hidden=false;});
+document.getElementById('fEmp').addEventListener('submit',e=>{
+  e.preventDefault();const v=id=>document.getElementById(id).value.trim();const m=document.getElementById('fMsg');m.hidden=false;
+  if(!(v('fNome')&&v('fEmpresa')&&/.+@.+\..+/.test(v('fEmail')))){m.textContent='Preencha nome, empresa e um e-mail válido.';return;}
+  const onde=[...document.querySelectorAll('input[name=regiao]:checked')].map(c=>c.value).join(', ')||'não informado';
+  const txt='Olá, Fernando! Vim pelo site do Sales Draft, na página para empresas, e quero receber perfis.\n\nNome: '+v('fNome')+'\nEmpresa: '+v('fEmpresa')+'\nE-mail: '+v('fEmail')+'\nCargo que mais contrata: '+v('fCargo')+'\nOnde: '+onde;
+  const url='https://wa.me/5555991164489?text='+encodeURIComponent(txt);
+  const w=window.open(url,'_blank');if(w)w.opener=null;else location.href=url;
+  m.textContent='Abrimos o WhatsApp com os seus dados. É só enviar a mensagem.';
+});
 
 /* um laço só, para o card e os quadros, quando estão na tela */
 const vis=new Map();const io=new IntersectionObserver(es=>{for(const e of es)vis.set(e.target,e.isIntersecting);});io.observe(jr);io.observe(bs.cv);io.observe(cs2.cv);
